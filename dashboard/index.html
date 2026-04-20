@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Object Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
+</head>
+
+<body>
+    <div id="particles"></div>
+
+    <div id="loading-screen" class="glass-panel">
+        <div class="loader-spinner"></div>
+        <h2 id="loading-text">Initializing AI Engine...</h2>
+    </div>
+
+    <div id="app-content" class="hidden">
+        <header class="status-bar glass-panel">
+            <div class="status-item">
+                <span class="status-indicator" id="webcam-status-indicator"></span>
+                <span>Webcam: <strong id="webcam-status">Connecting</strong></span>
+            </div>
+            <div class="status-item">
+                <span class="status-indicator active" id="model-status-indicator"></span>
+                <span>Model: <strong id="model-status">Loading...</strong></span>
+            </div>
+            <div class="status-item">
+                <span>Objects: <strong id="detected-count">0</strong></span>
+            </div>
+            <div class="status-item">
+                <span>FPS: <strong id="fps-display">0</strong></span>
+            </div>
+        </header>
+
+        <main class="dashboard-layout">
+            <section class="camera-section">
+                <div class="camera-container glass-panel">
+                    <video id="webcam" autoplay playsinline muted></video>
+                    <canvas id="canvas"></canvas>
+                </div>
+
+                <div class="controls glass-panel">
+                    <button id="toggle-pause" class="btn">Pause Detection</button>
+                    <button id="toggle-boxes" class="btn">Hide Bounding Boxes</button>
+                </div>
+            </section>
+
+            <aside class="sidebar">
+                <div class="widget-container glass-panel">
+                    <h3>Active Context</h3>
+                    <div id="active-actions" class="actions-list">
+                        <div class="placeholder-text empty-state">Awaiting object interactions...</div>
+                    </div>
+                </div>
+
+                <div class="widget-container glass-panel history-container">
+                    <h3>Detection History</h3>
+                    <ul id="detection-history" class="history-list">
+                    </ul>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script type="module" src="/main.js"></script>
+</body>
+
+</html>
